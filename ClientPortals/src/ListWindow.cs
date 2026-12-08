@@ -10,7 +10,7 @@ namespace ClientPortals;
 /// <summary>
 /// The destination list, built from the game's own UI pieces: search, All/Favorites/Ignored tabs, sort by name or
 /// distance (nearest or farthest first), stars, ignore marks, renaming, and a switch to the map view. Mouse, keyboard
-/// (arrows, Enter, Left/Right for the tabs, Insert to star, Delete to ignore, F2 to rename, Tab for the map view, Esc;
+/// (arrows, Enter, Left/Right for the tabs, Insert to star, Delete to ignore, F4 to rename, Tab for the map view, Esc;
 /// typing goes to the search box) and gamepad (D-pad or left stick to pick, bumpers for the tabs, south button to
 /// travel, north to star, west to sort, right stick press to ignore, the map button to switch view, east to close).
 /// </summary>
@@ -537,7 +537,7 @@ internal static class ListWindow
         if (Pad.Down("JoyButtonX")) ToggleSort();
         if (Pad.Down("JoyButtonY") || ZInput.GetKeyDown(KeyCode.Insert)) ToggleFavorite(selected);
         if (Pad.Down("JoyRStick") || !typing && ZInput.GetKeyDown(KeyCode.Delete)) ToggleIgnored(selected);
-        if (ZInput.GetKeyDown(KeyCode.F2))
+        if (ZInput.GetKeyDown(KeyCode.F4))
         {
             Rename(selected);
             return;
@@ -610,8 +610,8 @@ internal static class ListWindow
         Set(hints, pad
             ? $"{Pad.Hint(Pad.Glyph("JoyDPadUp") + Pad.Glyph("JoyDPadDown"), T("select"))}     {Pad.Hint(Pad.Glyph("JoyButtonA"), T("travel"))}     {Pad.Hint(Pad.Glyph("JoyButtonY"), T("favorite"))}     {Pad.Hint(Pad.Glyph("JoyRStick"), T("ignore"))}"
             : SearchFocused
-                ? $"{Pad.Hint("Enter", T("travel"))}     {Pad.Hint("↑↓", T("select"))}     {Pad.Hint("Ins", T("favorite"))}     {Pad.Hint("F2", T("rename"))}"
-                : $"{Pad.Hint("Enter", T("travel"))}     {Pad.Hint("←→", T("tabs"))}     {Pad.Hint("Ins", T("favorite"))}     {Pad.Hint("Del", T("ignore"))}     {Pad.Hint("F2", T("rename"))}");
+                ? $"{Pad.Hint("Enter", T("travel"))}     {Pad.Hint("↑↓", T("select"))}     {Pad.Hint("Ins", T("favorite"))}     {Pad.Hint("F4", T("rename"))}"
+                : $"{Pad.Hint("Enter", T("travel"))}     {Pad.Hint("←→", T("tabs"))}     {Pad.Hint("Ins", T("favorite"))}     {Pad.Hint("Del", T("ignore"))}     {Pad.Hint("F4", T("rename"))}");
 
         // rows
         while (pool.Count < rows.Count) pool.Add(NewRow(pool.Count));
