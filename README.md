@@ -28,7 +28,7 @@ Single player and local hosts know every portal in the world from the start (con
 
 ## The list
 
-Search by name, sort by name or distance, and star your favorites to keep them on top. The **All**, **Favorites** and **Ignored** tabs switch between them. The **…** mark (F2) renames a portal from afar: a tag pair is renamed at both ends, so it stays connected (only a portal you have been near since joining the game: the game hasn't sent you the others).
+Search by name, sort by name or distance, and star your favorites to keep them on top. The **All**, **Favorites** and **Ignored** tabs switch between them. The **…** mark (`ListRenameKey`, F4) renames a portal from afar: a tag pair is renamed at both ends, so it stays connected (only a portal you have been near since joining the game: the game hasn't sent you the others).
 
 Portal rooms fill a list with portals you never want to pick:
 
@@ -44,7 +44,7 @@ Portal rooms fill a list with portals you never want to pick:
 | Travel                                   | click, or Enter                           | A (Cross)                                  |
 | Favorite                                 | click the star, or Insert                 | Y (Triangle)                               |
 | Ignore (or stop ignoring)                | click the ⊘ mark, middle-click, or Delete | right stick press (R3)                     |
-| Rename                                   | click the … mark, or F2                   | —                                          |
+| Rename                                   | click the … mark, or F4                   | —                                          |
 | Tabs                                     | click, or Left/Right                      | LB/RB (L1/R1) or D-pad left/right          |
 | Sort: name / nearest / farthest          | click the Sort button                     | X (Square)                                 |
 | Switch to the map view (with the search) | Tab, or the Map view button               | the map button (View / touchpad)           |
@@ -107,6 +107,7 @@ English, Bulgarian, Chinese (simplified and traditional), Croatian, Czech, Danis
 | List     | `SortBy`             | `Name`          | Sort the list by `Name`, `Nearest` first or `Farthest` first (also changeable in the list window)                                                 |
 | List     | `FavoritesFirst`     | `true`          | Favorite portals always come first                                                                                                                |
 | List     | `HideTwins`          | `true`          | Of portals with the same name, show only the one farthest from the portal you use (list and map)                                                  |
+| List     | `ListRenameKey`      | `F4`            | The key that renames the selected portal in the list (the … mark does it too). Not F2: the game uses it for its network and performance panels     |
 | Portal   | `ShowActive`         | `true`          | Unpaired portals light up (color and swirl) when you know other destinations. Visual only, on your game                                           |
 | Portal   | `WalkIn`             | `true`          | Walking into an unpaired portal opens the destination list. Tag-paired portals keep the vanilla behavior                                          |
 | Portal   | `View`               | `Last`          | What a portal opens: `List`, `Map`, or the `Last` view you used                                                                                   |

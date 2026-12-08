@@ -245,15 +245,34 @@ internal static class LongerPortalNames
     }
 }
 
-/// <summary>F2 renames in the list; the game's network panel (F2 too, without asking about dialogs) stays as it was.</summary>
+/// <summary>
+/// The rename key renames in the list; the game's panels (whose F2 the game doesn't gate on dialogs) stay
+/// as they were. Both are saved and restored: F2 swaps the network panel and the performance one, so
+/// restoring only the first would leave the other showing on its own.
+/// </summary>
 [HarmonyPatch(typeof(ConnectPanel), nameof(ConnectPanel.Update))]
 internal static class NoNetworkPanelUnderTheList
 {
-    static void Prefix(ConnectPanel __instance, out bool __state) => __state = __instance.m_root && __instance.m_root.gameObject.activeSelf;
+    static bool networkWasActive;
+    static bool performanceWasActive;
 
-    static void Postfix(ConnectPanel __instance, bool __state)
+    static void Prefix(ConnectPanel __instance)
     {
-        if (ListWindow.BlocksInput && __instance.m_root && __instance.m_root.gameObject.activeSelf != __state)
-            __instance.m_root.gameObject.SetActive(__state);
+        networkWasActive = Active(__instance.m_connectRoot);
+        performanceWasActive = Active(__instance.m_performanceRoot);
+    }
+
+    static void Postfix(ConnectPanel __instance)
+    {
+        if (!ListWindow.BlocksInput) return;
+        Restore(__instance.m_connectRoot, networkWasActive);
+        Restore(__instance.m_performanceRoot, performanceWasActive);
+    }
+
+    static bool Active(Transform root) => root && root.gameObject.activeSelf;
+
+    static void Restore(Transform root, bool active)
+    {
+        if (root && root.gameObject.activeSelf != active) root.gameObject.SetActive(active);
     }
 }

@@ -29,6 +29,7 @@ public class Plugin : BaseUnityPlugin
     public static ConfigEntry<SortMode> SortBy;
     public static ConfigEntry<bool> FavoritesFirst;
     public static ConfigEntry<bool> HideTwins;
+    public static ConfigEntry<KeyCode> ListRenameKey;
     // Portal
     public static ConfigEntry<bool> ShowActive;
     public static ConfigEntry<bool> WalkIn;
@@ -74,6 +75,9 @@ public class Plugin : BaseUnityPlugin
         HideTwins = Config.Bind("List", "HideTwins", true,
             "Of portals with the same name, show only the one farthest from the portal you are using (on the list and on the map): " +
             "in a portal room, the near one is the room's end of a tag pair");
+        ListRenameKey = Config.Bind("List", "ListRenameKey", KeyCode.F4,
+            "The key that renames the selected portal in the list (the ... mark does it too). Not F2: that is the game's own " +
+            "key for its network and performance panels");
 
         ShowActive = Config.Bind("Portal", "ShowActive", true,
             "Unpaired portals light up (color and swirl) when you know other destinations, like a paired portal. Visual only, on your game");
